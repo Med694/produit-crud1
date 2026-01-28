@@ -1,0 +1,44 @@
+<h2>Liste des produits</h2>
+
+<!-- Bouton Ajouter -->
+<button (click)="showForm = true">Ajouter un produit</button>
+
+<!-- Formulaire d'ajout -->
+<div *ngIf="showForm">
+  <h3>Ajouter un produit</h3>
+  <form (ngSubmit)="addProduit()">
+    <label>
+      Nom:
+      <input type="text" [(ngModel)]="newProduit.nom" name="nom" required>
+    </label>
+    <br>
+    <label>
+      Prix:
+      <input type="number" [(ngModel)]="newProduit.prix" name="prix" required>
+    </label>
+    <br>
+    <label>
+      Catégorie:
+      <select [(ngModel)]="newProduit.categorieId" name="categorieId" required>
+        <option *ngFor="let c of categories" [value]="c.id">{{ c.nom }}</option>
+      </select>
+    </label>
+    <br>
+    <button type="submit">Ajouter</button>
+    <button type="button" (click)="showForm = false">Annuler</button>
+  </form>
+</div>
+
+<!-- Tableau des produits -->
+<table border="1">
+  <tr>
+    <th>Nom</th>
+    <th>Prix</th>
+    <th>Catégorie</th>
+  </tr>
+  <tr *ngFor="let p of produits">
+    <td>{{ p.nom }}</td>
+    <td>{{ p.prix }}</td>
+    <td>{{ getCategorieNom(p.categorieId) }}</td>
+  </tr>
+</table>
